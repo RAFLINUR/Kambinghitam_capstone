@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Warna Cat Ruangan - Studio Desain Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main>
+        <header class="header">
+            <div class="logo">🎨 VColor</div>
+            <nav>
+                <a href="#home">Beranda</a>
+                <a href="#features">Fitur</a>
+                <a href="#about">Tentang</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Visualisasi Warna Ruangan Anda</h1>
+                    <p>Temukan warna cat sempurna untuk ruangan Anda dengan simulasi real-time. Upload foto ruangan dan lihat bagaimana berbagai pilihan warna akan terlihat dalam ruang Anda sebelum membuat keputusan pembelian.</p>
+                </div>
+
+                <div class="form-section">
+                    <form action="/upload" method="post" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="color">Pilih Warna Cat</label>
+                            <div class="color-picker-wrapper">
+                                <input type="color" id="color" name="color" value="#a0522d">
+                                <div class="color-display">
+                                    <div class="color-code" id="colorCode">#A0522D</div>
+                                    <div class="color-name">Warna pilihan</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="file">Upload Foto Ruangan</label>
+                            <div class="file-upload-wrapper">
+                                <label for="file" class="file-upload-label">
+                                    <span>📸</span>
+                                    <span>Pilih Foto atau Drag & Drop</span>
+                                </label>
+                                <input type="file" id="file" name="file" accept="image/*" required>
+                                <div class="file-name" id="fileName">Belum ada file dipilih</div>
+                            </div>
+                        </div>
+
+                        <button type="submit">Proses Simulasi</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2025 VColor Studio. Semua hak dilindungi. Temukan warna sempurna untuk rumah impian Anda.</p>
+            <div class="footer-links">
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat Layanan</a>
+                <a href="#">Hubungi Kami</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const colorInput = document.getElementById('color');
+        const colorCode = document.getElementById('colorCode');
+        const fileInput = document.getElementById('file');
+        const fileName = document.getElementById('fileName');
+        const fileUploadLabel = document.querySelector('.file-upload-label');
+
+        // Update color code display dengan smooth transition
+        colorInput.addEventListener('change', (e) => {
+            colorCode.textContent = e.target.value.toUpperCase();
+        });
+
+        // Display file name dengan active state
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                fileName.textContent = '✓ ' + e.target.files[0].name;
+                fileName.classList.add('active');
+            } else {
+                fileName.textContent = 'Belum ada file dipilih';
+                fileName.classList.remove('active');
+            }
+        });
+
+        // Drag and drop functionality dengan enhanced visual feedback
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            fileUploadLabel.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            fileUploadLabel.addEventListener(eventName, () => {
+                fileUploadLabel.style.transform = 'scale(1.02)';
+                fileUploadLabel.style.background = 'linear-gradient(135deg, #9d4d26 0%, #88572a 100%)';
+                fileUploadLabel.style.boxShadow = '0 25px 60px rgba(139, 90, 43, 0.35)';
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            fileUploadLabel.addEventListener(eventName, () => {
+                fileUploadLabel.style.transform = 'scale(1)';
+                fileUploadLabel.style.background = 'linear-gradient(135deg, #a0522d 0%, #8b5a2b 100%)';
+                fileUploadLabel.style.boxShadow = '0 12px 30px rgba(139, 90, 43, 0.2)';
+            });
+        });
+
+        fileUploadLabel.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            fileInput.files = files;
+
+            if (files.length > 0) {
+                fileName.textContent = '✓ ' + files[0].name;
+                fileName.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

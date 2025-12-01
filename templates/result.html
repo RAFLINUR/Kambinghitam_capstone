@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Pewarnaan Dinding</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/result_style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hasil Simulasi Warna</h1>
+            <p class="subtitle">Berikut adalah hasil visualisasi warna cat untuk ruangan Anda</p>
+            <div class="color-badge">
+                <div class="color-swatch" style="background-color: {{ warna_hex }};"></div>
+                <span>RGB({{ warna_rgb[0] }}, {{ warna_rgb[1] }}, {{ warna_rgb[2] }})</span>
+            </div>
+
+        </div>
+
+        <div class="grid">
+            <div class="image-box">
+                <div class="image-container">
+                    <img src="{{ original_image }}" alt="Gambar Asli">
+                </div>
+                <div class="label">Gambar Asli</div>
+            </div>
+
+            <div class="image-box">
+                <div class="image-container">
+                    <img src="{{ kalibrasi_image }}" alt="Kalibrasi">
+                </div>
+                <div class="label">Hasil Kalibrasi</div>
+            </div>
+
+            <div class="image-box">
+                <div class="image-container">
+                    <img src="{{ segmentasi_image }}" alt="Segmentasi">
+                </div>
+                <div class="label">Segmentasi Dinding</div>
+            </div>
+
+            <div class="image-box">
+                <div class="image-container">
+                    <img src="{{ hasil_image }}" alt="Hasil Pewarnaan">
+                </div>
+                <div class="label">Hasil Akhir</div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <a href="/" class="button">← Kembali Ke Awal</a>
+        </div>
+    </div>
+</body>
+
+</html>
