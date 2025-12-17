@@ -1,0 +1,6 @@
+Flask
+Authlib
+Flask-Login
+python-dotenv
+Flask-SQLAlchemy
+PyMySQL

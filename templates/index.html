@@ -1,21 +1,83 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulasi Warna Cat Ruangan - Studio Desain Premium</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* <CHANGE> Added styles untuk button chatbot yang lebih rapih */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .button-group button,
+        .button-group a {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #a0522d 0%, #8b5a2b 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(160, 82, 45, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(160, 82, 45, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #a0522d;
+            border: 2px solid #a0522d;
+            box-shadow: 0 4px 15px rgba(160, 82, 45, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(160, 82, 45, 0.25);
+        }
+
+        @media (max-width: 600px) {
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group button,
+            .button-group a {
+                min-width: auto;
+            }
+        }
+    </style>
 </head>
+
 <body>
     <main>
         <header class="header">
             <div class="logo">🎨 VColor</div>
             <nav>
-                <a href="#home">Beranda</a>
-                <a href="#features">Fitur</a>
-                <a href="#about">Tentang</a>
+                <a href="/logout">Logout</a>
             </nav>
         </header>
 
@@ -23,7 +85,9 @@
             <div class="hero-content">
                 <div class="hero-text">
                     <h1>Visualisasi Warna Ruangan Anda</h1>
-                    <p>Temukan warna cat sempurna untuk ruangan Anda dengan simulasi real-time. Upload foto ruangan dan lihat bagaimana berbagai pilihan warna akan terlihat dalam ruang Anda sebelum membuat keputusan pembelian.</p>
+                    <p>Temukan warna cat sempurna untuk ruangan Anda dengan simulasi real-time. Upload foto ruangan dan
+                        lihat bagaimana berbagai pilihan warna akan terlihat dalam ruang Anda sebelum membuat keputusan
+                        pembelian.</p>
                 </div>
 
                 <div class="form-section">
@@ -51,7 +115,11 @@
                             </div>
                         </div>
 
-                        <button type="submit">Proses Simulasi</button>
+                        <!-- <CHANGE> Memisahkan button submit dan chatbot ke dalam button-group untuk layout yang lebih rapih -->
+                        <div class="button-group">
+                            <button type="submit" class="btn-primary">Proses Simulasi</button>
+                            <a href="{{ url_for('chat_page') }}" class="btn-secondary">💬 Buka Chatbot</a>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -74,12 +142,12 @@
         const fileName = document.getElementById('fileName');
         const fileUploadLabel = document.querySelector('.file-upload-label');
 
-        // Update color code display dengan smooth transition
+        // ... existing code ...
+
         colorInput.addEventListener('change', (e) => {
             colorCode.textContent = e.target.value.toUpperCase();
         });
 
-        // Display file name dengan active state
         fileInput.addEventListener('change', (e) => {
             if (e.target.files.length > 0) {
                 fileName.textContent = '✓ ' + e.target.files[0].name;
@@ -90,7 +158,6 @@
             }
         });
 
-        // Drag and drop functionality dengan enhanced visual feedback
         ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
             fileUploadLabel.addEventListener(eventName, preventDefaults, false);
         });
@@ -128,4 +195,5 @@
         });
     </script>
 </body>
+
 </html>
