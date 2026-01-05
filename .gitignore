@@ -1,5 +1,41 @@
-# Virtual environment
+# =========================
+# Python virtual environment
+# =========================
 venv/
+.venv/
+Lib/
+Scripts/
+
+# =========================
+# Environment variables
+# =========================
 .env
+.env.*
+
+# =========================
+# Python cache
+# =========================
 __pycache__/
 *.pyc
+*.pyo
+
+# =========================
+# Upload & generated files
+# =========================
+static/uploads/
+
+# =========================
+# ML / Binary files
+# =========================
+*.pt
+*.pth
+*.onnx
+*.dll
+*.pyd
+
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
