@@ -1,0 +1,187 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["halo", "hi", "hello", "selamat pagi", "selamat sore"],
+      "responses": ["Halo! Saya VColor AI Assistant 😊 Ada yang bisa saya bantu?"]
+    },
+
+    {
+      "tag": "brand_intro",
+      "patterns": ["apa itu vcolor", "tentang vcolor", "vcolor itu apa"],
+      "responses": ["VColor adalah merek cat tembok berkualitas dengan daya tutup kuat, warna tahan lama, dan aman digunakan untuk interior maupun eksterior."]
+    },
+
+    {
+      "tag": "produk",
+      "patterns": ["produk vcolor apa saja", "pilihan cat vcolor", "daftar produk vcolor"],
+      "responses": ["Produk VColor terdiri dari: VColor Interior, VColor Exterior, VColor Anti Jamur, dan VColor Weather Shield. Mau digunakan untuk area mana?"]
+    },
+
+    {
+      "tag": "interior",
+      "patterns": ["cat untuk dalam rumah", "cat interior vcolor", "cat tembok kamar merek vcolor"],
+      "responses": ["Untuk interior, gunakan VColor Interior. Halus, minim bau, mudah dibersihkan dan aman untuk ruangan dalam rumah."]
+    },
+
+    {
+      "tag": "exterior",
+      "patterns": ["cat luar rumah vcolor", "cat eksterior vcolor", "cat tembok luar merek vcolor"],
+      "responses": ["Untuk eksterior gunakan VColor Exterior atau VColor Weather Shield. Tahan cuaca, anti jamur, dan tidak mudah pudar."]
+    },
+
+    {
+      "tag": "warna_umum",
+      "patterns": ["warna vcolor apa saja", "pilihan warna vcolor", "rekomendasi warna vcolor"],
+      "responses": ["VColor memiliki banyak pilihan warna. Untuk kesan hangat gunakan cream / ivory. Untuk kamar tidur gunakan pastel / biru muda. Untuk tampilan elegan gunakan abu-abu / putih tulang."]
+    },
+
+    {
+      "tag": "gaming_room",
+      "patterns": [
+        "warna kamar gaming",
+        "warna untuk gaming room",
+        "cat yang cocok untuk kamar gaming",
+        "warna keren buat gaming"
+      ],
+      "responses": [
+        "Untuk kamar gaming, cocok menggunakan warna gelap modern seperti hitam matte, dark grey, biru tua, atau ungu gelap. Bisa dikombinasikan dengan LED RGB agar lebih futuristik 🎮"
+      ]
+    },
+
+    {
+      "tag": "living_room_warm",
+      "patterns": [
+        "warna ruang tamu yang hangat",
+        "warna hangat ruang tamu",
+        "warna cozy ruang tamu"
+      ],
+      "responses": [
+        "Untuk suasana ruang tamu hangat dan nyaman, cocok menggunakan cream, beige, ivory, soft brown, atau earthy tone seperti caramel dan mocha ☕"
+      ]
+    },
+
+    {
+      "tag": "living_room_elegant",
+      "patterns": [
+        "warna ruang tamu elegan",
+        "warna mewah ruang tamu",
+        "warna ruang tamu premium"
+      ],
+      "responses": [
+        "Untuk tampilan ruang tamu elegan dan premium, gunakan abu-abu muda, putih tulang, charcoal grey, atau kombinasi gold accent ✨"
+      ]
+    },
+
+    {
+      "tag": "living_room_bright",
+      "patterns": [
+        "warna ruang tamu cerah",
+        "warna ruang tamu yang hidup",
+        "warna ruang tamu biar terang"
+      ],
+      "responses": [
+        "Untuk ruang tamu cerah dan menyenangkan, gunakan putih bersih, kuning soft, peach, atau hijau pastel 🌼"
+      ]
+    },
+
+    {
+      "tag": "bedroom_calm",
+      "patterns": [
+        "warna kamar tidur yang menenangkan",
+        "warna kamar tidur nyaman",
+        "warna kamar tidur biar rileks"
+      ],
+      "responses": [
+        "Untuk kamar tidur yang menenangkan, gunakan biru muda, hijau pastel, lavender soft, atau warna pastel yang lembut 😴"
+      ]
+    },
+
+    {
+      "tag": "kids_room",
+      "patterns": [
+        "warna kamar anak",
+        "cat untuk kamar anak",
+        "warna yang cocok untuk anak kecil"
+      ],
+      "responses": [
+        "Untuk kamar anak cocok menggunakan warna ceria seperti biru muda, pink pastel, hijau muda, kuning cerah, atau kombinasi tema karakter 🎈"
+      ]
+    },
+
+    {
+      "tag": "kitchen",
+      "patterns": [
+        "warna dapur",
+        "cat dapur yang bagus",
+        "warna dapur cocoknya apa"
+      ],
+      "responses": [
+        "Untuk dapur, gunakan warna cerah dan bersih seperti putih, cream, hijau muda, biru pastel, atau warna fresh seperti mint green 🍃"
+      ]
+    },
+
+    {
+      "tag": "workspace",
+      "patterns": [
+        "warna ruang kerja",
+        "warna cat agar fokus",
+        "warna biar produktif"
+      ],
+      "responses": [
+        "Untuk ruang kerja agar produktif, gunakan warna abu-abu muda, biru muda, hijau soft, atau putih modern 💻"
+      ]
+    },
+
+    {
+      "tag": "mood_relax",
+      "patterns": [
+        "warna yang menenangkan",
+        "warna yang bikin rileks",
+        "warna psikologi menenangkan"
+      ],
+      "responses": [
+        "Warna yang menenangkan antara lain biru muda, hijau pastel, lavender, dan warna-warna soft dengan tone dingin 💙"
+      ]
+    },
+
+    {
+      "tag": "mood_energy",
+      "patterns": [
+        "warna yang bikin semangat",
+        "warna berenergi",
+        "warna agar tidak bosan"
+      ],
+      "responses": [
+        "Warna yang memberi energi seperti kuning, oranye, merah maroon, dan hijau cerah dapat meningkatkan mood dan semangat 🔥"
+      ]
+    },
+
+    {
+      "tag": "hitung_cat",
+      "patterns": [
+        "berapa liter cat yang dibutuhkan",
+        "cara hitung kebutuhan cat vcolor",
+        "butuh berapa kaleng vcolor",
+        "berapa cat untuk luas"
+      ],
+      "responses": [
+        "Masukkan luas tembok (contoh: luas 25). Saya akan bantu hitungkan kebutuhan catnya 😊"
+      ]
+    },
+
+    {
+      "tag": "tips_cat",
+      "patterns": ["cara mengecat tembok", "tips cat vcolor", "agar cat tidak mengelupas"],
+      "responses": [
+        "Pastikan tembok bersih dan kering sebelum pengecatan. Jika ada jamur, bersihkan dulu. Gunakan minimal 2 lapis untuk hasil maksimal."
+      ]
+    },
+
+    {
+      "tag": "bye",
+      "patterns": ["terima kasih", "bye", "sampai jumpa"],
+      "responses": ["Terima kasih sudah menggunakan VColor Assistant! 😊"]
+    }
+  ]
+}

@@ -1,379 +1,411 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VColor Chatbot</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    >
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VColor AI Assistant</title>
 
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            padding: 16px;
-        }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-        .chat-wrapper {
-            width: 100%;
-            max-width: 500px;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            height: 600px;
-            overflow: hidden;
-        }
+body {
+  margin: 0;
+  padding: 0;
+  /* Added animated gradient background with moving RGB colors */
+  background: linear-gradient(-45deg, #FFB5A7, #FFD4B5, #E5B8D4, #D4C5E2, #C5D9E2, #B5E5D4);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: #5a4a42;
+}
 
-        .chat-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
+/* Keyframe animation for moving gradient background */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
 
-        .chat-header h3 {
-            margin: 0;
-            font-size: 20px;
-            font-weight: 600;
-        }
+/* Warm aesthetic cream container with subtle shadow */
+.container {
+  width: 520px;
+  max-width: 95%;
+  height: 700px;
+  /* Enhanced backdrop with glassmorphism for better contrast against animated background */
+  background: linear-gradient(135deg, rgba(253, 250, 246, 0.92) 0%, rgba(248, 242, 237, 0.92) 100%);
+  border-radius: 28px;
+  box-shadow: 0 12px 40px rgba(139, 100, 90, 0.15), 0 0 1px rgba(90, 74, 66, 0.1) inset;
+  border: 1px solid rgba(212, 165, 165, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+}
 
-        .chat-header p {
-            margin: 4px 0 0 0;
-            font-size: 12px;
-            opacity: 0.9;
-        }
+/* Warm aesthetic header with soft gradient */
+.header {
+  padding: 24px 20px;
+  /* Dynamic gradient that responds to background animation */
+  background: linear-gradient(135deg, rgba(255, 181, 167, 0.15) 0%, rgba(220, 200, 195, 0.1) 100%);
+  border-bottom: 1px solid rgba(212, 165, 165, 0.2);
+  backdrop-filter: blur(20px);
+}
 
-        .chat-header-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 8px;
-        }
+.header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  /* Enhanced gradient with warmer aesthetic colors */
+  background: linear-gradient(135deg, #d4956b, #c98a8f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 
-        .back-btn {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
+/* Smooth scrollable chat area with warm neutral */
+#chatBox {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(245, 237, 229, 0.4) 100%);
+}
 
-        .back-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateX(-2px);
-        }
+#chatBox::-webkit-scrollbar {
+  width: 6px;
+}
 
-        .back-btn:active {
-            transform: scale(0.95);
-        }
+#chatBox::-webkit-scrollbar-track {
+  background: transparent;
+}
 
-        .chat-box {
-            flex: 1;
-            overflow-y: auto;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            background: #f8f9fa;
-        }
+#chatBox::-webkit-scrollbar-thumb {
+  background: rgba(212, 165, 165, 0.3);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
 
-        .chat-box::-webkit-scrollbar {
-            width: 6px;
-        }
+#chatBox::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 165, 165, 0.5);
+}
 
-        .chat-box::-webkit-scrollbar-track {
-            background: #e9ecef;
-            border-radius: 10px;
-        }
+/* Message row styling */
+.message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  animation: slideIn 0.3s ease-out;
+}
 
-        .chat-box::-webkit-scrollbar-thumb {
-            background: #adb5bd;
-            border-radius: 10px;
-        }
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-        .chat-box::-webkit-scrollbar-thumb:hover {
-            background: #868e96;
-        }
+/* Aesthetic avatar with warm border */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 2px solid rgba(212, 165, 165, 0.4);
+  box-shadow: 0 2px 8px rgba(139, 100, 90, 0.1);
+}
 
-        .message {
-            display: flex;
-            animation: slideIn 0.3s ease-out;
-        }
+/* Bubble design with aesthetic warm colors */
+.bubble {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  border: 1px solid rgba(212, 165, 165, 0.2);
+  animation: bubbleIn 0.3s ease-out;
+}
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
 
-        .message.user {
-            justify-content: flex-end;
-        }
+.user-row {
+  justify-content: flex-end;
+}
 
-        .message.bot {
-            justify-content: flex-start;
-        }
+/* User bubble with warmer peach aesthetic */
+.user-row .bubble {
+  background: linear-gradient(135deg, rgba(255, 181, 167, 0.3) 0%, rgba(255, 212, 181, 0.25) 100%);
+  border-top-right-radius: 8px;
+  border: 1px solid rgba(255, 181, 167, 0.4);
+  color: #5a4a42;
+  font-weight: 500;
+}
 
-        .message p {
-            max-width: 70%;
-            padding: 10px 14px;
-            border-radius: 12px;
-            line-height: 1.4;
-            word-wrap: break-word;
-            font-size: 14px;
-        }
+/* Bot bubble with soft lavender aesthetic */
+.bot-row .bubble {
+  background: linear-gradient(135deg, rgba(229, 184, 212, 0.15) 0%, rgba(212, 197, 226, 0.1) 100%);
+  border-top-left-radius: 8px;
+  border: 1px solid rgba(212, 165, 165, 0.25);
+  color: #6b5a52;
+  box-shadow: 0 2px 8px rgba(139, 100, 90, 0.08);
+}
 
-        .message.user p {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-bottom-right-radius: 4px;
-        }
+/* Warm aesthetic input area */
+.input-area {
+  padding: 16px;
+  border-top: 1px solid rgba(212, 165, 165, 0.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(245, 237, 229, 0.6) 100%);
+  display: flex;
+  gap: 10px;
+  backdrop-filter: blur(10px);
+}
 
-        .message.bot p {
-            background: #e9ecef;
-            color: #333;
-            border-bottom-left-radius: 4px;
-        }
+/* Input field with warm aesthetic styling */
+input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 165, 165, 0.3);
+  background: rgba(255, 255, 255, 0.7);
+  color: #5a4a42;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
 
-        .chat-input-area {
-            padding: 16px;
-            background: white;
-            border-top: 1px solid #dee2e6;
-            display: flex;
-            gap: 10px;
-        }
+input::placeholder {
+  color: rgba(90, 74, 66, 0.4);
+}
 
-        .chat-input-area input {
-            flex: 1;
-            border: 1px solid #dee2e6;
-            border-radius: 24px;
-            padding: 10px 16px;
-            font-size: 14px;
-            outline: none;
-            transition: all 0.3s ease;
-        }
+input:focus {
+  outline: none;
+  border-color: rgba(212, 165, 165, 0.6);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 3px rgba(212, 165, 165, 0.15);
+}
 
-        .chat-input-area input:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
+/* Button with aesthetic coral-mauve blend */
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 14px;
+  /* Enhanced button gradient with aesthetic coral-mauve blend */
+  background: linear-gradient(135deg, #FFB5A7 0%, #E5B8D4 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(255, 181, 167, 0.3);
+}
 
-        .chat-input-area input::placeholder {
-            color: #adb5bd;
-        }
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 181, 167, 0.4);
+  background: linear-gradient(135deg, #FF9F87 0%, #D4A5C0 100%);
+}
 
-        .send-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-            font-size: 18px;
-        }
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(212, 165, 165, 0.2);
+}
 
-        .send-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
+/* Typing animation with warmer aesthetic colors */
+.typing {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
 
-        .send-btn:active {
-            transform: scale(0.95);
-        }
+.dot {
+  width: 8px;
+  height: 8px;
+  /* Updated typing indicator with warmer aesthetic color */
+  background: rgba(255, 181, 167, 0.7);
+  border-radius: 50%;
+  animation: typing 1.4s infinite;
+}
 
-        .typing-indicator {
-            display: flex;
-            gap: 4px;
-            align-items: center;
-            padding: 10px 14px;
-            background: #e9ecef;
-            border-radius: 12px;
-            border-bottom-left-radius: 4px;
-            width: fit-content;
-        }
+.dot:nth-child(1) {
+  animation-delay: 0s;
+}
 
-        .typing-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #667eea;
-            animation: typing 1.4s infinite;
-        }
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
 
-        .typing-dot:nth-child(2) {
-            animation-delay: 0.2s;
-        }
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
 
-        .typing-dot:nth-child(3) {
-            animation-delay: 0.4s;
-        }
+@keyframes typing {
+  0%, 60%, 100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-8px);
+  }
+}
 
-        @keyframes typing {
-            0%, 60%, 100% {
-                opacity: 0.5;
-                transform: translateY(0);
-            }
-            30% {
-                opacity: 1;
-                transform: translateY(-10px);
-            }
-        }
-
-        @media (max-width: 480px) {
-            .chat-wrapper {
-                height: calc(100vh - 32px);
-                max-width: 100%;
-            }
-
-            .message p {
-                max-width: 85%;
-                font-size: 13px;
-            }
-        }
-    </style>
+/* Responsive design */
+@media (max-width: 600px) {
+  .container {
+    height: 80vh;
+    max-width: 98%;
+  }
+  
+  .bubble {
+    max-width: 85%;
+  }
+  
+  button {
+    padding: 11px 20px;
+    font-size: 13px;
+  }
+}
+</style>
 </head>
+
 <body>
-<div class="chat-wrapper">
-    <div class="chat-header">
-        <div class="chat-header-top">
-            <button class="back-btn" onclick="goHome()" title="Kembali ke Home">
-                ← 
-            </button>
-            <div></div>
-        </div>
-        <h3>VColor Chatbot</h3>
-        <p>Siap membantu Anda</p>
-    </div>
 
-    <div id="chat-box" class="chat-box">
-        <div class="message bot">
-            <p>Halo! Saya VColor Assistant. Ada yang bisa saya bantu hari ini?</p>
-        </div>
-    </div>
+<div class="container">
+  <div class="header">
+    <h2>VColor AI Assistant 🎨</h2>
+  </div>
 
-    <div class="chat-input-area">
-        <input 
-            id="chat-input" 
-            type="text" 
-            placeholder="Tulis pertanyaan kamu..." 
-            autocomplete="off"
-        />
-        <button id="send-btn" class="send-btn" title="Kirim">
-            ➤
-        </button>
-    </div>
+  <div id="chatBox"></div>
+
+  <div class="input-area">
+    <input id="input" placeholder="Tulis pesan..." autocomplete="off">
+    <button onclick="sendMessage()">Kirim</button>
+  </div>
 </div>
 
 <script>
-    const chatBox = document.getElementById('chat-box');
-    const input = document.getElementById('chat-input');
-    const sendBtn = document.getElementById('send-btn');
-    const backBtn = document.querySelector('.back-btn');
+const chatBox = document.getElementById("chatBox");
+const input = document.getElementById("input");
 
-    function appendMessage(text, sender) {
-        const div = document.createElement('div');
-        div.className = 'message ' + sender;
-        const p = document.createElement('p');
-        p.textContent = text;
-        div.appendChild(p);
-        chatBox.appendChild(div);
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }
+function addMessage(text, sender = "bot") {
+  const row = document.createElement("div");
+  row.className = sender === "user" ? "message-row user-row" : "message-row bot-row";
 
-    function showTypingIndicator() {
-        const div = document.createElement('div');
-        div.className = 'message bot';
-        div.id = 'typing-indicator';
-        div.innerHTML = '<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
-        chatBox.appendChild(div);
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }
+  const avatar = document.createElement("img");
+  avatar.className = "avatar";
+  avatar.src = sender === "user"
+    ? "https://i.ibb.co/1dm0Q4n/user.png"
+    : "https://i.ibb.co/jgJmGFk/bot.png";
+  avatar.alt = sender === "user" ? "User Avatar" : "Bot Avatar";
 
-    function removeTypingIndicator() {
-        const indicator = document.getElementById('typing-indicator');
-        if (indicator) indicator.remove();
-    }
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.innerHTML = text;
 
-    async function sendMessage() {
-        const text = input.value.trim();
-        if (!text) return;
+  if (sender === "user") {
+    row.appendChild(bubble);
+    row.appendChild(avatar);
+  } else {
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+  }
 
-        appendMessage(text, 'user');
-        input.value = '';
-        input.focus();
+  chatBox.appendChild(row);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
 
-        showTypingIndicator();
+function showTyping() {
+  const row = document.createElement("div");
+  row.className = "message-row bot-row typingBubble";
+  
+  const avatar = document.createElement("img");
+  avatar.className = "avatar";
+  avatar.src = "https://i.ibb.co/jgJmGFk/bot.png";
+  avatar.alt = "Bot Avatar";
+  
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.innerHTML = `
+    <div class="typing">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>`;
+  
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  chatBox.appendChild(row);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
 
-        try {
-            const res = await fetch('/api/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: text })
-            });
-            const data = await res.json();
+function removeTyping() {
+  const t = document.querySelector(".typingBubble");
+  if (t) t.remove();
+}
 
-            removeTypingIndicator();
+async function sendMessage() {
+  const msg = input.value.trim();
+  if (msg === "") return;
 
-            if (data.reply) {
-                setTimeout(() => appendMessage(data.reply, 'bot'), 300);
-            } else {
-                setTimeout(() => appendMessage('Maaf, terjadi kesalahan. Silakan coba lagi.', 'bot'), 300);
-            }
-        } catch (err) {
-            console.error(err);
-            removeTypingIndicator();
-            setTimeout(() => appendMessage('Maaf, server tidak merespons. Silakan coba lagi.', 'bot'), 300);
-        }
-    }
+  addMessage(msg, "user");
+  input.value = "";
+  input.focus();
 
-    function goHome() {
-        window.location.href = '/';
-    }
+  showTyping();
 
-    sendBtn.addEventListener('click', sendMessage);
-    input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            sendMessage();
-        }
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg })
     });
+    const data = await res.json();
+    removeTyping();
+    addMessage(data.reply, "bot");
+  } catch (e) {
+    removeTyping();
+    addMessage("Maaf, terjadi kesalahan. Silakan coba lagi.", "bot");
+  }
+}
 
-    backBtn.addEventListener('click', goHome);
-
-    input.focus();
+/* Enter to Send */
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
 </script>
+
 </body>
 </html>
