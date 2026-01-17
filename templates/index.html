@@ -124,6 +124,32 @@
                 </div>
             </div>
         </section>
+        <section class="hero" style="margin-top: 40px;">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Statistik Kepuasan Pengguna</h1>
+                    <p>
+                        ⭐ {{ avg_rating }} / 5 <br>
+                        Berdasarkan {{ total_user }} pengguna
+                    </p>
+                </div>
+
+                <div class="form-section">
+                    <canvas id="ratingChart" style="max-width: 500px;"></canvas>
+
+                    {% if user %}
+                    <div class="button-group" style="margin-top: 20px;">
+                        <a href="/rating" class="btn-primary">⭐ Beri Rating</a>
+                    </div>
+                    {% else %}
+                    <div class="button-group" style="margin-top: 20px;">
+                        <a href="/login" class="btn-secondary">Login untuk memberi rating</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
 
         <footer class="footer">
             <p>&copy; 2025 VColor Studio. Semua hak dilindungi. Temukan warna sempurna untuk rumah impian Anda.</p>
@@ -134,7 +160,8 @@
             </div>
         </footer>
     </main>
-
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         const colorInput = document.getElementById('color');
         const colorCode = document.getElementById('colorCode');
@@ -193,7 +220,31 @@
                 fileName.classList.add('active');
             }
         });
+        const ratingData = {{ ratings | tojson }};
+        const ratingCount = {{ counts | tojson }};
+
+        if (document.getElementById("ratingChart")) {
+            new Chart(document.getElementById("ratingChart"), {
+                type: "bar",
+                data: {
+                    labels: ratingData,
+                    datasets: [{
+                        label: "Jumlah Pengguna",
+                        data: ratingCount
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                }
+            });
+        }
     </script>
+
 </body>
 
 </html>

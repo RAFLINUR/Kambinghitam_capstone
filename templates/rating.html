@@ -1,0 +1,40 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<div class="rating-container">
+  <h2>🎨 Beri Rating Aplikasi VColor</h2>
+
+  <form method="POST">
+    <!-- Star Rating Section -->
+    <div class="form-group">
+      <label>Seberapa puas Anda?</label>
+      <div class="stars">
+        <input type="radio" name="rating" id="s5" value="5">
+        <label for="s5">★</label>
+        
+        <input type="radio" name="rating" id="s4" value="4">
+        <label for="s4">★</label>
+        
+        <input type="radio" name="rating" id="s3" value="3">
+        <label for="s3">★</label>
+        
+        <input type="radio" name="rating" id="s2" value="2">
+        <label for="s2">★</label>
+        
+        <input type="radio" name="rating" id="s1" value="1" required>
+        <label for="s1">★</label>
+      </div>
+    </div>
+
+    <!-- Feedback Section -->
+    <div class="form-group">
+      <label for="feedback">Feedback (opsional)</label>
+      <textarea 
+        id="feedback"
+        name="feedback" 
+        placeholder="Bagikan pengalaman Anda menggunakan VColor...">
+      </textarea>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit">✓ Kirim Rating</button>
+  </form>
+</div>

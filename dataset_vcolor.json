@@ -1,187 +1,337 @@
 {
   "intents": [
-    {
-      "tag": "greeting",
-      "patterns": ["halo", "hi", "hello", "selamat pagi", "selamat sore"],
-      "responses": ["Halo! Saya VColor AI Assistant 😊 Ada yang bisa saya bantu?"]
-    },
 
-    {
-      "tag": "brand_intro",
-      "patterns": ["apa itu vcolor", "tentang vcolor", "vcolor itu apa"],
-      "responses": ["VColor adalah merek cat tembok berkualitas dengan daya tutup kuat, warna tahan lama, dan aman digunakan untuk interior maupun eksterior."]
-    },
-
-    {
-      "tag": "produk",
-      "patterns": ["produk vcolor apa saja", "pilihan cat vcolor", "daftar produk vcolor"],
-      "responses": ["Produk VColor terdiri dari: VColor Interior, VColor Exterior, VColor Anti Jamur, dan VColor Weather Shield. Mau digunakan untuk area mana?"]
-    },
-
-    {
-      "tag": "interior",
-      "patterns": ["cat untuk dalam rumah", "cat interior vcolor", "cat tembok kamar merek vcolor"],
-      "responses": ["Untuk interior, gunakan VColor Interior. Halus, minim bau, mudah dibersihkan dan aman untuk ruangan dalam rumah."]
-    },
-
-    {
-      "tag": "exterior",
-      "patterns": ["cat luar rumah vcolor", "cat eksterior vcolor", "cat tembok luar merek vcolor"],
-      "responses": ["Untuk eksterior gunakan VColor Exterior atau VColor Weather Shield. Tahan cuaca, anti jamur, dan tidak mudah pudar."]
-    },
-
-    {
-      "tag": "warna_umum",
-      "patterns": ["warna vcolor apa saja", "pilihan warna vcolor", "rekomendasi warna vcolor"],
-      "responses": ["VColor memiliki banyak pilihan warna. Untuk kesan hangat gunakan cream / ivory. Untuk kamar tidur gunakan pastel / biru muda. Untuk tampilan elegan gunakan abu-abu / putih tulang."]
-    },
-
-    {
-      "tag": "gaming_room",
+    { 
+      "tag": "say_hi",
       "patterns": [
-        "warna kamar gaming",
-        "warna untuk gaming room",
-        "cat yang cocok untuk kamar gaming",
-        "warna keren buat gaming"
+        "hai",
+        "hi chat",
+        "hi",
+        "halo",
+        "hey",
+        "hai vcolor",
+        "hi vcolor",
+        "halo vcolor",
+        "pagi",
+        "siang",
+        "sore",
+        "malam"
       ],
       "responses": [
-        "Untuk kamar gaming, cocok menggunakan warna gelap modern seperti hitam matte, dark grey, biru tua, atau ungu gelap. Bisa dikombinasikan dengan LED RGB agar lebih futuristik 🎮"
+        "Hai! 👋 Saya VColor AI Assistant 🎨 Ada yang bisa saya bantu?",
+        "Halo! 😊 Mau cari rekomendasi warna atau coba visualisasi?",
+        "Hi! 👋 Yuk pilih warna terbaik untuk ruanganmu."
+      ]
+    },
+
+
+    {
+      "tag": "ask_color_help",
+      "patterns": [
+        "bantuin pilih warna",
+        "rekomendasi warna dong",
+        "warna apa yang bagus",
+        "pilihin warna buat aku",
+        "saran warna rumah"
+      ],
+      "responses": [
+        "Siap 😊 Sebutkan ruangannya dan suasana yang diinginkan ya."
       ]
     },
 
     {
-      "tag": "living_room_warm",
+      "tag": "ask_room_type",
       "patterns": [
-        "warna ruang tamu yang hangat",
-        "warna hangat ruang tamu",
-        "warna cozy ruang tamu"
+        "ini buat ruang tamu",
+        "buat kamar tidur",
+        "buat dapur",
+        "buat kamar mandi",
+        "buat kantor",
+        "buat kamar anak"
       ],
       "responses": [
-        "Untuk suasana ruang tamu hangat dan nyaman, cocok menggunakan cream, beige, ivory, soft brown, atau earthy tone seperti caramel dan mocha ☕"
+        "Oke 👍 Mau suasana hangat, tenang, cerah, atau modern?"
       ]
     },
 
     {
-      "tag": "living_room_elegant",
+      "tag": "ask_mood",
       "patterns": [
-        "warna ruang tamu elegan",
-        "warna mewah ruang tamu",
-        "warna ruang tamu premium"
+        "pengen yang tenang",
+        "pengen yang cerah",
+        "pengen yang elegan",
+        "pengen yang cozy",
+        "pengen yang modern",
+        "pengen yang mewah"
       ],
       "responses": [
-        "Untuk tampilan ruang tamu elegan dan premium, gunakan abu-abu muda, putih tulang, charcoal grey, atau kombinasi gold accent ✨"
+        "Sip! Saya siapkan rekomendasi warna yang sesuai dengan suasana tersebut 🎨"
       ]
     },
 
     {
-      "tag": "living_room_bright",
+      "tag": "color_white",
       "patterns": [
-        "warna ruang tamu cerah",
-        "warna ruang tamu yang hidup",
-        "warna ruang tamu biar terang"
+        "warna putih",
+        "putih bagus ga",
+        "putih biar terang",
+        "putih biar luas"
       ],
       "responses": [
-        "Untuk ruang tamu cerah dan menyenangkan, gunakan putih bersih, kuning soft, peach, atau hijau pastel 🌼"
+        "Putih cocok untuk ruangan kecil, membuat ruangan terlihat lebih luas dan bersih."
       ]
     },
 
     {
-      "tag": "bedroom_calm",
+      "tag": "color_grey",
       "patterns": [
-        "warna kamar tidur yang menenangkan",
-        "warna kamar tidur nyaman",
-        "warna kamar tidur biar rileks"
+        "warna abu abu",
+        "abu abu bagus",
+        "abu modern",
+        "abu elegan"
       ],
       "responses": [
-        "Untuk kamar tidur yang menenangkan, gunakan biru muda, hijau pastel, lavender soft, atau warna pastel yang lembut 😴"
+        "Abu-abu memberi kesan modern dan elegan, cocok untuk ruang tamu dan kantor."
       ]
     },
 
     {
-      "tag": "kids_room",
+      "tag": "color_blue",
       "patterns": [
-        "warna kamar anak",
-        "cat untuk kamar anak",
-        "warna yang cocok untuk anak kecil"
+        "warna biru",
+        "biru buat kamar",
+        "biru biar adem",
+        "biru calming"
       ],
       "responses": [
-        "Untuk kamar anak cocok menggunakan warna ceria seperti biru muda, pink pastel, hijau muda, kuning cerah, atau kombinasi tema karakter 🎈"
+        "Biru memberi efek tenang dan sejuk, cocok untuk kamar tidur."
       ]
     },
 
     {
-      "tag": "kitchen",
+      "tag": "color_green",
       "patterns": [
-        "warna dapur",
-        "cat dapur yang bagus",
-        "warna dapur cocoknya apa"
+        "warna hijau",
+        "hijau biar seger",
+        "hijau pastel",
+        "hijau calming"
       ],
       "responses": [
-        "Untuk dapur, gunakan warna cerah dan bersih seperti putih, cream, hijau muda, biru pastel, atau warna fresh seperti mint green 🍃"
+        "Hijau memberi kesan segar dan alami, cocok untuk ruang keluarga."
       ]
     },
 
     {
-      "tag": "workspace",
+      "tag": "color_yellow",
       "patterns": [
-        "warna ruang kerja",
-        "warna cat agar fokus",
-        "warna biar produktif"
+        "warna kuning",
+        "kuning cerah",
+        "kuning biar hidup"
       ],
       "responses": [
-        "Untuk ruang kerja agar produktif, gunakan warna abu-abu muda, biru muda, hijau soft, atau putih modern 💻"
+        "Kuning memberi energi dan kesan ceria, cocok untuk dapur atau ruang makan."
       ]
     },
 
     {
-      "tag": "mood_relax",
+      "tag": "dark_color",
       "patterns": [
-        "warna yang menenangkan",
-        "warna yang bikin rileks",
-        "warna psikologi menenangkan"
+        "warna gelap",
+        "warna hitam",
+        "warna bold",
+        "warna maskulin"
       ],
       "responses": [
-        "Warna yang menenangkan antara lain biru muda, hijau pastel, lavender, dan warna-warna soft dengan tone dingin 💙"
+        "Warna gelap cocok untuk aksen atau ruangan besar agar terlihat mewah."
       ]
     },
 
     {
-      "tag": "mood_energy",
+      "tag": "small_room",
       "patterns": [
-        "warna yang bikin semangat",
-        "warna berenergi",
-        "warna agar tidak bosan"
+        "ruangan kecil",
+        "ruangan sempit",
+        "biar ga sempit",
+        "biar luas"
       ],
       "responses": [
-        "Warna yang memberi energi seperti kuning, oranye, merah maroon, dan hijau cerah dapat meningkatkan mood dan semangat 🔥"
+        "Gunakan warna terang dan minim motif agar ruangan terasa lebih luas."
       ]
     },
 
     {
-      "tag": "hitung_cat",
+      "tag": "large_room",
       "patterns": [
-        "berapa liter cat yang dibutuhkan",
-        "cara hitung kebutuhan cat vcolor",
-        "butuh berapa kaleng vcolor",
-        "berapa cat untuk luas"
+        "ruangan besar",
+        "ruang luas",
+        "ruangan gede"
       ],
       "responses": [
-        "Masukkan luas tembok (contoh: luas 25). Saya akan bantu hitungkan kebutuhan catnya 😊"
+        "Ruangan besar lebih fleksibel menggunakan warna terang maupun gelap."
       ]
     },
 
     {
-      "tag": "tips_cat",
-      "patterns": ["cara mengecat tembok", "tips cat vcolor", "agar cat tidak mengelupas"],
+      "tag": "visual_try",
+      "patterns": [
+        "coba warna",
+        "lihat warna",
+        "preview warna",
+        "simulasi warna"
+      ],
       "responses": [
-        "Pastikan tembok bersih dan kering sebelum pengecatan. Jika ada jamur, bersihkan dulu. Gunakan minimal 2 lapis untuk hasil maksimal."
+        "Silakan gunakan fitur visualisasi untuk melihat warna langsung di dinding Anda 👀"
+      ]
+    },
+
+    {
+      "tag": "camera_problem",
+      "patterns": [
+        "kamera ga bisa",
+        "kamera error",
+        "kamera tidak aktif",
+        "kamera hitam"
+      ],
+      "responses": [
+        "Cek izin kamera di pengaturan dan pastikan pencahayaan cukup."
+      ]
+    },
+
+    {
+      "tag": "lighting_problem",
+      "patterns": [
+        "warna beda",
+        "warna ga sesuai",
+        "warna kelihatan aneh"
+      ],
+      "responses": [
+        "Perbedaan cahaya bisa memengaruhi tampilan warna. Coba di ruangan lebih terang."
+      ]
+    },
+
+    {
+      "tag": "paint_quantity",
+      "patterns": [
+        "berapa cat",
+        "butuh cat berapa",
+        "berapa liter",
+        "berapa kaleng"
+      ],
+      "responses": [
+        "Masukkan luas tembok (dalam m2), saya bantu hitungkan kebutuhan catnya."
+      ]
+    },
+
+    {
+      "tag": "paint_layers",
+      "patterns": [
+        "berapa lapis",
+        "cukup satu lapis",
+        "cat berapa kali"
+      ],
+      "responses": [
+        "Disarankan minimal 2 lapis untuk warna lebih solid dan awet."
+      ]
+    },
+
+    {
+      "tag": "paint_dry",
+      "patterns": [
+        "lama kering",
+        "berapa lama kering",
+        "cat kering berapa jam"
+      ],
+      "responses": [
+        "Cat biasanya kering sentuh 1–2 jam dan kering sempurna 24 jam."
+      ]
+    },
+
+    {
+      "tag": "paint_smell",
+      "patterns": [
+        "bau ga",
+        "cat bau",
+        "aman ga buat anak"
+      ],
+      "responses": [
+        "VColor Interior minim bau dan aman untuk keluarga."
+      ]
+    },
+
+    {
+      "tag": "mold_problem",
+      "patterns": [
+        "tembok jamuran",
+        "tembok lembab",
+        "jamur di tembok"
+      ],
+      "responses": [
+        "Gunakan VColor Anti Jamur untuk area lembab."
+      ]
+    },
+
+    {
+      "tag": "weather_resist",
+      "patterns": [
+        "tahan hujan",
+        "tahan panas",
+        "cat luar rumah"
+      ],
+      "responses": [
+        "Gunakan VColor Exterior atau Weather Shield untuk perlindungan maksimal."
+      ]
+    },
+
+    {
+      "tag": "price_question",
+      "patterns": [
+        "harga cat",
+        "harga vcolor",
+        "mahal ga"
+      ],
+      "responses": [
+        "Harga tergantung jenis dan ukuran. Silakan cek distributor terdekat."
+      ]
+    },
+
+    {
+      "tag": "thanks",
+      "patterns": [
+        "makasih",
+        "terima kasih",
+        "thanks"
+      ],
+      "responses": [
+        "Sama-sama 😊 Senang bisa membantu."
       ]
     },
 
     {
       "tag": "bye",
-      "patterns": ["terima kasih", "bye", "sampai jumpa"],
-      "responses": ["Terima kasih sudah menggunakan VColor Assistant! 😊"]
+      "patterns": [
+        "bye",
+        "dadah",
+        "keluar",
+        "sampai jumpa"
+      ],
+      "responses": [
+        "Terima kasih sudah menggunakan VColor Assistant 🎨"
+      ]
+    },
+
+    {
+      "tag": "fallback",
+      "patterns": [
+        "asdf",
+        "ngawur",
+        "ga jelas",
+        "???",
+        "aku bingung"
+      ],
+      "responses": [
+        "Maaf, saya belum memahami pertanyaan itu. Bisa dijelaskan lagi? 😊"
+      ]
     }
+
   ]
 }
