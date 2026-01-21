@@ -220,8 +220,8 @@
                 fileName.classList.add('active');
             }
         });
-        const ratingData = {{ ratings | tojson }};
-        const ratingCount = {{ counts | tojson }};
+        const ratingData = JSON.parse('{{ ratings | tojson }}');
+        const ratingCount = JSON.parse('{{ counts | tojson }}');
 
         if (document.getElementById("ratingChart")) {
             new Chart(document.getElementById("ratingChart"), {
